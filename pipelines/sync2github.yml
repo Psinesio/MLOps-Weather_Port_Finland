@@ -30,10 +30,6 @@ stages:
              git remote add github https://$(GITHUB_PAT)@github.com/Psinesio/$(Build.Repository.Name).git
              git remote -v
 
-             echo "== Optional: reduce push pain on big repos =="
-             git config http.postBuffer 524288000
-             git config core.compression 0
-
              echo "== Push =="
              git push github HEAD:main --force
 
