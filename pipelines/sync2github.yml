@@ -7,7 +7,7 @@ variables:
   group: github_Credi
 
 stages:
-  - stage: SyncToGithub
+  - stage: SyncToGitHub
     displayName: 'Sync Azure DevOps Repo to GitHub'
     jobs:
       - job: MirrorJob
@@ -19,18 +19,24 @@ stages:
             clean: true
             fetchDepth: 0 
 
-          - script: 
-             echo "== Git diagnostics =="
-             git --version
-             git rev-parse --is-shallow-repository
-             git log -1 --oneline
+          - powershell:  
+              Write-Host "== Git diagnostics =="
+              git --version
+              git rev-parse --is-shallow-repository
+              git log -1 --oneline
 
-             echo "== Configure/repair remote =="
-             git remote remove github 2>nul || echo "remote github did not exist"
-             git remote add github https://$(GITHUB_PAT)@github.com/Psinesio/$(Build.Repository.Name).git
-             git remote -v
+              Write-Host "== Configure/repair remote =="
+              git remote remove github 2>$null
+              $remoteUrl = "https://$(GITHUB_PAT)@github.com/DeepKnowledge1/$(Build.Repository.Name).git"
+              git remote add github $remoteUrl
+              git remote -v
 
-             echo "== Push =="
-             git push github HEAD:main --force
+              Write-Host "== Optional: reduce push pain on big repos =="
+              git config http.postBuffer 524288000
+              git config core.compression 0
+
+              Write-Host "== Push =="
+              git push github HEAD:main --force
+             
 
             displayName: 'Push to Github'
