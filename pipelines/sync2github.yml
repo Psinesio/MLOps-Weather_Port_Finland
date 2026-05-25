@@ -13,7 +13,7 @@ stages:
       - job: MirrorJob
         displayName: 'Mirror To GitHub'
         pool:
-         name: Default
+         name: Azure Pipelines
         steps:
           - checkout: self
             clean: true
