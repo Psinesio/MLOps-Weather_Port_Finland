@@ -31,10 +31,6 @@ stages:
               git remote add github $remoteUrl
               git remote -v
 
-              Write-Host "== Optional: reduce push pain on big repos =="
-              git config http.postBuffer 524288000
-              git config core.compression 0
-
               Write-Host "== Push =="
               git push github HEAD:main --force
              
