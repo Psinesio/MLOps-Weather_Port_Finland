@@ -19,21 +19,41 @@ stages:
           - checkout: self
             clean: true
             fetchDepth: 0 
+            persistCredentials: true
 
           - powershell:  
               Write-Host "== Git diagnostics =="
               git --version
-              git rev-parse --is-shallow-repository
+              git status
+              git branch -a
               git log -1 --oneline
 
-              Write-Host "== Configure/repair remote =="
+              Write-Host "== Configure git =="
+
+              git config --global user.email "pipeline@azuredevops.com"
+              git config --global user.name "Azure Pipeline"
+
+              Write-Host "== Checkout main branch =="
+
+              git checkout main
+
+              Write-Host "== Configure GitHub remote =="
+
               git remote remove github 2>$null
+
               $remoteUrl = "https://$(GITHUB_PAT)@github.com/Psinesio/$(Build.Repository.Name).git"
+
               git remote add github $remoteUrl
+
               git remote -v
 
-              Write-Host "== Push =="
-              git push github HEAD:main --force
+              Write-Host "== Fetch latest from GitHub =="
+
+              git fetch github
+
+              Write-Host "== Push to GitHub =="
+
+              git push github main --force
              
 
             displayName: 'Push to Github'
