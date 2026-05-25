@@ -27,7 +27,7 @@ stages:
 
               Write-Host "== Configure/repair remote =="
               git remote remove github 2>$null
-              $remoteUrl = "https://$(GITHUB_PAT)@github.com/DeepKnowledge1/$(Build.Repository.Name).git"
+              $remoteUrl = "https://$(GITHUB_PAT)@github.com/Psinesio/$(Build.Repository.Name).git"
               git remote add github $remoteUrl
               git remote -v
 
